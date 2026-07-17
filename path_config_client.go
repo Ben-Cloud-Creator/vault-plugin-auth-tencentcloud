@@ -11,6 +11,7 @@ const (
 	configClientStoragePath = "config/client"
 	secretId                = "secret_id"
 	secretKey               = "secret_key"
+	secretKeySet            = "secret_key_set"
 )
 
 type clientConfig struct {
@@ -90,8 +91,8 @@ func (b *backend) pathConfigRead(ctx context.Context,
 	}
 	return &logical.Response{
 		Data: map[string]interface{}{
-			secretId:  creds.SecretId,
-			secretKey: creds.SecretKey,
+			secretId:     creds.SecretId,
+			secretKeySet: creds.SecretKey != "",
 		},
 	}, nil
 }

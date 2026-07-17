@@ -90,6 +90,7 @@ func TestBackend_Integration(t *testing.T) {
 
 	// Exercise all the role endpoints.
 	t.Run("AddClientConfig", e.AddClientConfig)
+	t.Run("ReadClientConfigDoesNotExposeSecretKey", e.ReadClientConfigDoesNotExposeSecretKey)
 	t.Run("EmptyList", e.EmptyList)
 	t.Run("CreateRole", e.CreateRole)
 	t.Run("ReadRole", e.ReadRole)
@@ -145,6 +146,7 @@ func TestBackend_Acceptance(t *testing.T) {
 
 	// Exercise all the role endpoints.
 	t.Run("AddClientConfig", e.AddClientConfig)
+	t.Run("ReadClientConfigDoesNotExposeSecretKey", e.ReadClientConfigDoesNotExposeSecretKey)
 	t.Run("EmptyList", e.EmptyList)
 	t.Run("CreateRole", e.CreateRole)
 	t.Run("ReadRole", e.ReadRole)
@@ -280,6 +282,30 @@ func (e *testEnv) AddClientConfig(t *testing.T) {
 	}
 }
 
+func (e *testEnv) ReadClientConfigDoesNotExposeSecretKey(t *testing.T) {
+	req := &logical.Request{
+		Operation: logical.ReadOperation,
+		Path:      "config/client",
+		Storage:   e.storage,
+	}
+	resp, err := e.backend.HandleRequest(e.ctx, req)
+	if err != nil || (resp != nil && resp.IsError()) {
+		t.Fatalf("bad: resp: %#v\nerr:%v", resp, err)
+	}
+	if resp == nil {
+		t.Fatal("expected response containing data")
+	}
+	if resp.Data["secret_id"] != e.secretId {
+		t.Fatalf("expected secret_id of %s but received %s", e.secretId, resp.Data["secret_id"])
+	}
+	if _, ok := resp.Data["secret_key"]; ok {
+		t.Fatal("secret_key must not be returned by config/client read")
+	}
+	if resp.Data["secret_key_set"] != true {
+		t.Fatalf("expected secret_key_set to be true but received %v", resp.Data["secret_key_set"])
+	}
+}
+
 func (e *testEnv) DeleteRole(t *testing.T) {
 	req := &logical.Request{
 		Operation: logical.DeleteOperation,
@@ -366,29 +392,13 @@ func (e *testEnv) getIsAccTestCreds(t *testing.T) (creds common.CredentialIface)
 }
 
 func (e *testEnv) LoginSuccess(t *testing.T) {
-
-	var creds common.CredentialIface
-	var err error
-
-	if e.isAccTest {
-		creds = e.getIsAccTestCreds(t)
-	} else {
-		creds, err = clients.NewConfigurationCredentialProvider(&clients.Configuration{
-			// dummy creds are fine
-			SecretId:  e.clientConfigSecretId,
-			SecretKey: e.clientConfigSecretKey,
-			Token:     e.token,
-		}).GetCredential()
-	}
-
-	if err != nil {
-		t.Fatal(err)
-	}
-
-	data, err := tools.GenerateLoginData(e.arn.RoleName, creds, "us-west-2")
-	if err != nil {
-		t.Fatal(err)
-	}
+	data := tools.GenerateLoginDataV2(
+		e.arn.RoleName,
+		"na-ashburn",
+		e.clientConfigSecretId,
+		e.clientConfigSecretKey,
+		e.token,
+	)
 	req := &logical.Request{
 		Operation: logical.UpdateOperation,
 		Path:      "login",
