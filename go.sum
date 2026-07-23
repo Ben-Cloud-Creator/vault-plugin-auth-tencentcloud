@@ -326,8 +326,6 @@ github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cam v1.0.1016 h1:i2iHHQ
 github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cam v1.0.1016/go.mod h1:08eNxt3v411zXWW1Pr1GMDnj4Qm6HCNgDSvG/naOrhQ=
 github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.0.1016 h1:gFA+fJStsfNwOAfVrgpjej4iq1A/YdWW4GB2D6B8fGk=
 github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.0.1016/go.mod h1:r5r4xbfxSaeR04b166HGsBa/R4U3SueirEUpXGuw+Q0=
-github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/sts v1.0.293 h1:VExz4pakQsBu872prgUMIZnAVTIsJQHuAqGIZBNreVc=
-github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/sts v1.0.293/go.mod h1:3LRL4bjS4JieTruoWSqnMA/rPOxd2TXsstNBKtN+2qQ=
 github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/sts v1.0.1016 h1:9pXcgdNC+7Esd3soQUwn1aHgFrIw1J2+n6LCiMnTuYg=
 github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/sts v1.0.1016/go.mod h1:yR/gWOCs7bEn5d0B9zSzTVKshBLgI30ZvVxlkLIx7No=
 github.com/tv42/httpunix v0.0.0-20150427012821-b75d8614f926/go.mod h1:9ESjWnEqriFuLhtthL60Sar/7RFoluCcXsuvEwTV5KM=
