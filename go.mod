@@ -1,6 +1,6 @@
 module github.com/hashicorp/vault-plugin-auth-tencentcloud
 
-go 1.25.8
+go 1.25.12
 
 require (
 	github.com/hashicorp/errwrap v1.1.0
